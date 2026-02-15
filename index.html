@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monthly Budget Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Monthly Budget Tracker</h1>
+        <p>Track your spending and stay on budget.</p>
+      </header>
+
+      <section class="card budget-section">
+        <label for="monthly-budget">Monthly Budget</label>
+        <div class="budget-input-row">
+          <input id="monthly-budget" type="number" min="0" step="0.01" placeholder="e.g. 2500" />
+          <button id="save-budget-btn">Save Budget</button>
+        </div>
+      </section>
+
+      <section class="card summary-grid" aria-label="Budget summary">
+        <article>
+          <h2>Budget</h2>
+          <p id="budget-value">$0.00</p>
+        </article>
+        <article>
+          <h2>Spent</h2>
+          <p id="spent-value">$0.00</p>
+        </article>
+        <article>
+          <h2>Remaining</h2>
+          <p id="remaining-value">$0.00</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Add Expense</h2>
+        <form id="expense-form">
+          <div class="form-grid">
+            <label>
+              Description
+              <input id="description" name="description" type="text" maxlength="80" required />
+            </label>
+            <label>
+              Amount
+              <input id="amount" name="amount" type="number" min="0.01" step="0.01" required />
+            </label>
+            <label>
+              Category
+              <select id="category" name="category" required>
+                <option value="Housing">Housing</option>
+                <option value="Food">Food</option>
+                <option value="Transportation">Transportation</option>
+                <option value="Utilities">Utilities</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              Date
+              <input id="date" name="date" type="date" required />
+            </label>
+          </div>
+          <button type="submit">Add Expense</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="expenses-header">
+          <h2>Expenses</h2>
+          <button id="clear-expenses-btn" class="danger">Clear All</button>
+        </div>
+        <ul id="expense-list" class="expense-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="expense-item-template">
+      <li class="expense-item">
+        <div>
+          <strong class="expense-description"></strong>
+          <p class="expense-meta"></p>
+        </div>
+        <div class="expense-actions">
+          <span class="expense-amount"></span>
+          <button class="delete-btn" type="button" aria-label="Delete expense">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
